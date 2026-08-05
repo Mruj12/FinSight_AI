@@ -1,5 +1,9 @@
 import streamlit as st
 
+import os
+if "GROQ_API_KEY" in st.secrets:
+    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+
 from modules.loader import load_csv, load_pdf
 from modules.chunking import split_text
 # from modules.embeddings import create_embeddings, model
