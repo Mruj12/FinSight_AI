@@ -1,0 +1,10 @@
+﻿venv/
+__pycache__/
+*.pyc
+.env
+vectorstore/*.bin
+vectorstore/*.pkl
+*.mp3
+.DS_Store
+.vscode/
+.idea/
