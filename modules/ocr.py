@@ -1,25 +1,12 @@
-import easyocr
-import numpy as np
 from PIL import Image
+import pytesseract
 
 
-reader = easyocr.Reader(['en'])
-
-
-def extract_text(image):
-
-    # Convert Streamlit uploaded file to image
-    img = Image.open(image)
-
-    # Convert PIL image to numpy array
-    img_array = np.array(img)
-
-    # OCR
-    result = reader.readtext(img_array)
-
-    text = ""
-
-    for item in result:
-        text += item[1] + "\n"
-
-    return text
+def extract_text(uploaded_file):
+    """
+    Extract text from an uploaded image file (Streamlit UploadedFile object).
+    """
+    image = Image.open(uploaded_file)
+    image = image.convert("L")  # grayscale improves OCR accuracy
+    text = pytesseract.image_to_string(image)
+    return text.strip() if text.strip() else "No text found in image."
