@@ -1,6 +1,9 @@
 # ✈️ FinSight AI
 ### An Intelligent Corporate Travel Expense Analysis System
 
+🔗 **Live Demo:** https://finsightai-bkujkbyzpzgkkdvqbxrmm2.streamlit.app
+🔗 **GitHub Repository:** https://github.com/Mruj12/FinSight_AI
+
 FinSight AI is an end-to-end Retrieval-Augmented Generation (RAG) application
 that lets HR and Finance teams query corporate travel expense data (flights,
 hotels, invoices, and company policy) using plain English — instead of
@@ -120,8 +123,9 @@ questions are answered deterministically via pandas instead of the LLM.
   - **Linux (Debian/Ubuntu)**: `sudo apt-get install tesseract-ocr`
 - A free [Groq API key](https://console.groq.com/keys)
 
-### 2. Clone / unzip the project
+### 2. Clone the repository
 ```bash
+git clone https://github.com/Mruj12/FinSight_AI.git
 cd FinSight_AI
 ```
 
@@ -194,13 +198,3 @@ The `dataset/` folder includes:
 
 ---
 
-## ⚠️ Notes
-
-- This project uses a keyword-based analytics router for common aggregate
-  questions to guarantee numeric accuracy; it is not an exhaustive natural
-  language understanding system — very unusual phrasings may fall through to
-  the LLM, which will do its best with the retrieved context.
-- The sample `flights.csv` dataset is large (~270K rows); to keep index
-  build times reasonable for a class project, only a capped sample of
-  expense records is embedded into FAISS for semantic retrieval/context,
-  while **all** records are used for exact analytics computations.
